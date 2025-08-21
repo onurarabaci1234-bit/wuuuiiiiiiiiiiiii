@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ponçiğim Daveti</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #fff0f6;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 42px;
+      color: #2196f3; /* mavi renk */
+      margin-bottom: 20px;
+      animation: pulse 2s infinite, shake 3s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+    #question {
+      font-size: 24px;
+      margin-bottom: 40px;
+    }
+    .btn {
+      font-size: 20px;
+      padding: 15px 30px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 10px;
+      position: absolute;
+    }
+    #yes {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      transition: transform 0.3s ease;
+      z-index: 10;
+    }
+    #no {
+      background: #f44336;
+      color: white;
+      border: none;
+      position: absolute;
+      z-index: 10;
+    }
+    .emoji {
+      position: absolute;
+      font-size: 30px;
+      animation: floatUp 2s forwards;
+      z-index: 1000;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-150px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Ponçiğim 💖</h1>
+  <div id="question">Benimle Pazar günü buluşur musun?</div>
+  <button id="yes" class="btn" style="top: 60%; left: 40%;">Evet</button>
+  <button id="no" class="btn" style="top: 60%; left: 55%;">Hayır</button>
+
+  <script>
+    let yesBtn = document.getElementById("yes");
+    let noBtn = document.getElementById("no");
+    let size = 1;
+    let emojis = ["💖","😍","✨","🌸","🎉","💫","❤️"];
+
+    // Hayır basınca
+    noBtn.addEventListener("click", () => {
+      size += 0.3;
+      yesBtn.style.transform = `scale(${size})`;
+
+      let x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      let y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+
+      if(size >= 5){
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "0";
+        yesBtn.style.left = "0";
+        yesBtn.style.width = "100%";
+        yesBtn.style.height = "100%";
+        yesBtn.style.fontSize = "50px";
+        noBtn.style.display = "none";
+      }
+    });
+
+    // Evet basınca emoji patlaması
+    yesBtn.addEventListener("click", () => {
+      for (let i = 0; i < 40; i++) {
+        let emoji = document.createElement("div");
+        emoji.classList.add("emoji");
+        emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.left = Math.random() * window.innerWidth + "px";
+        emoji.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(emoji);
+        setTimeout(() => { emoji.remove(); }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>
+	
